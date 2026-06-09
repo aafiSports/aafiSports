@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AAFI Sports — Sports & Streetwear Catalogue</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --black: #0A0A0A;
+  --dark: #111318;
+  --panel: #16191F;
+  --card: #1C2028;
+  --border: rgba(255,255,255,0.07);
+  --white: #F0F2F5;
+  --muted: #6B7280;
+  --accent: #E8FF3A;
+  --accent2: #FF4D00;
+  --red: #FF4D00;
+  --tag-bg: rgba(232,255,58,0.08);
+  --tag-color: #E8FF3A;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* Cursor */
+#cur{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform .1s;}
+#cur-ring{width:32px;height:32px;border:1.5px solid var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:transform .3s ease,width .3s,height .3s,opacity .3s;}
+#cur-ring.big{width:52px;height:52px;}
+
+/* Topbar */
+.topbar{
+  background:var(--accent);color:var(--black);
+  text-align:center;padding:9px;
+  font-size:10px;letter-spacing:3px;font-weight:600;text-transform:uppercase;
+}
+
+/* Nav */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 56px;background:rgba(10,10,10,0.95);
+  backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:30px;font-weight:900;letter-spacing:4px;
+  text-decoration:none;color:var(--white);
+}
+.logo span{color:var(--accent);}
+.logo img{height:42px;vertical-align:middle;margin-right:10px;}
+
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{
+  text-decoration:none;font-size:10px;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--muted);font-weight:500;
+  transition:color .25s;
+}
+.nav-links a:hover{color:var(--accent);}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.search-box{
+  display:flex;align-items:center;gap:8px;
+  background:var(--panel);border:1px solid var(--border);
+  padding:8px 16px;border-radius:2px;
+}
+.search-box input{
+  background:none;border:none;outline:none;color:var(--white);
+  font-family:'Inter',sans-serif;font-size:11px;letter-spacing:1px;width:160px;
+}
+.search-box input::placeholder{color:var(--muted);}
+.search-box svg{color:var(--muted);}
+
+/* Hero */
+.hero{
+  min-height:88vh;display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 56px;background:var(--dark);position:relative;
+  z-index:2;
+}
+.hero-eyebrow{
+  font-size:10px;letter-spacing:5px;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin-bottom:24px;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::before{content:'';width:28px;height:2px;background:var(--accent);display:block;}
+.hero-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(64px,8vw,110px);font-weight:900;
+  line-height:.95;text-transform:uppercase;letter-spacing:-1px;
+  margin-bottom:28px;
+}
+.hero-title .outline{
+  -webkit-text-stroke:1.5px var(--white);color:transparent;
+}
+.hero-title .accent{color:var(--accent);}
+.hero-desc{
+  color:var(--muted);font-size:12px;line-height:2;
+  letter-spacing:.5px;max-width:380px;margin-bottom:44px;
+  font-weight:300;
+}
+.hero-stats{display:flex;gap:40px;margin-bottom:48px;}
+.stat-num{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:38px;font-weight:700;color:var(--accent);
+  line-height:1;
+}
+.stat-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);color:var(--black);
+  border:none;padding:15px 32px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;letter-spacing:3px;font-weight:700;
+  text-transform:uppercase;cursor:none;text-decoration:none;
+  transition:all .3s;width:fit-content;
+}
+.btn:hover{background:var(--white);transform:translateX(4px);}
+.btn-ghost{
+  background:transparent;color:var(--white);
+  border:1px solid var(--border);
+}
+.btn-ghost:hover{background:var(--panel);border-color:var(--accent);color:var(--accent);transform:none;}
+
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;display:block;}
+.hero-right::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,var(--dark) 0%,transparent 30%);
+}
+.hero-tag-float{
+  position:absolute;top:40px;right:40px;z-index:5;
+  background:var(--accent);color:var(--black);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;padding:10px 18px;
+  transform:rotate(2deg);
+}
+
+/* Marquee */
+.marquee-wrap{
+  background:var(--accent2);padding:13px 0;overflow:hidden;
+}
+.marquee-inner{display:flex;gap:50px;animation:scroll 25s linear infinite;width:max-content;}
+.marquee-inner span{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:4px;text-transform:uppercase;
+  color:var(--white);white-space:nowrap;
+}
+.marquee-inner .dot{color:rgba(255,255,255,0.4);}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Sections */
+.section{padding:90px 56px;}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;flex-wrap:wrap;gap:20px;}
+.section-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px;}
+.section-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(38px,5vw,60px);font-weight:800;
+  text-transform:uppercase;line-height:.95;letter-spacing:-0.5px;
+}
+.section-title em{font-style:italic;color:var(--accent);}
+
+/* Filter */
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:48px;}
+.f-btn{
+  background:transparent;border:1px solid var(--border);
+  padding:9px 20px;font-size:9px;letter-spacing:2.5px;
+  text-transform:uppercase;font-family:'Inter',sans-serif;
+  color:var(--muted);cursor:none;transition:all .25s;border-radius:1px;
+}
+.f-btn.on,.f-btn:hover{background:var(--accent);border-color:var(--accent);color:var(--black);font-weight:600;}
+
+/* Grid */
+.catalogue-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:2px;
+}
+
+/* Card */
+.p-card{background:var(--card);position:relative;overflow:hidden;cursor:none;}
+.p-img{
+  height:320px;overflow:hidden;position:relative;
+  background:#1a1d24;display:flex;align-items:center;justify-content:center;
+}
+.p-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .7s cubic-bezier(.4,0,.2,1);display:block;
+}
+.p-card:hover .p-img img{transform:scale(1.07);}
+.p-img-fallback{
+  font-size:64px;opacity:.15;
+  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  color:var(--accent);letter-spacing:-2px;
+}
+
+.p-badge{
+  position:absolute;top:14px;left:14px;
+  background:var(--accent);color:var(--black);
+  font-size:8px;letter-spacing:2px;font-weight:700;
+  text-transform:uppercase;padding:5px 10px;z-index:2;
+}
+.p-badge.sport{background:var(--accent2);color:white;}
+.p-badge.new{background:var(--accent);}
+
+.p-overlay{
+  position:absolute;inset:0;background:rgba(10,10,10,0.7);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .35s;z-index:3;
+}
+.p-card:hover .p-overlay{opacity:1;}
+.p-overlay-btn{
+  background:var(--accent);color:var(--black);border:none;
+  padding:12px 28px;font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase;
+  cursor:none;transition:background .2s;
+}
+.p-overlay-btn:hover{background:var(--white);}
+
+.p-info{padding:16px 18px 22px;}
+.p-sport{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:5px;}
+.p-name{
+  font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;
+  text-transform:uppercase;color:var(--white);letter-spacing:.5px;line-height:1.1;
+}
+.p-sub{font-size:10px;color:var(--muted);margin-top:5px;letter-spacing:.5px;}
+.p-tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.p-tag{
+  font-size:8px;letter-spacing:1.5px;text-transform:uppercase;
+  background:var(--tag-bg);color:var(--tag-color);
+  padding:4px 8px;border-radius:1px;
+}
+
+/* Sport Spotlight */
+.sports-section{background:var(--dark);}
+.sport-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px;
+}
+.sport-tile{
+  position:relative;overflow:hidden;cursor:none;
+  height:260px;background:#1a1d24;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.sport-tile img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;transition:transform .6s ease;filter:brightness(.55);
+}
+.sport-tile:hover img{transform:scale(1.08);filter:brightness(.4);}
+.sport-tile-content{
+  position:relative;z-index:2;padding:20px;
+  border-top:2px solid transparent;transition:border-color .3s;
+}
+.sport-tile:hover .sport-tile-content{border-color:var(--accent);}
+.sport-tile-icon{font-size:28px;margin-bottom:8px;display:block;}
+.sport-tile-name{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:22px;font-weight:800;text-transform:uppercase;
+  letter-spacing:1px;
+}
+.sport-tile-count{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:2px;}
+.sport-tile-placeholder{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:56px;opacity:.05;
+}
+
+/* About strip */
+.about-strip{
+  display:grid;grid-template-columns:1fr 1fr;overflow:hidden;
+}
+.about-img{
+  min-height:460px;position:relative;overflow:hidden;
+  background:var(--panel);
+}
+.about-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.8);}
+.about-content{
+  background:var(--accent);padding:80px 64px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.about-content .section-label{color:var(--black);opacity:.5;}
+.about-content .section-title{color:var(--black);}
+.about-content .section-title em{color:rgba(0,0,0,.4);font-style:italic;}
+.about-content p{
+  font-size:12px;color:rgba(0,0,0,.65);line-height:2.2;
+  letter-spacing:.3px;margin:20px 0 36px;max-width:420px;
+}
+.about-content .btn{background:var(--black);color:var(--accent);}
+.about-content .btn:hover{background:#222;transform:none;}
+
+/* Materials */
+.materials-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  border:1px solid var(--border);
+}
+.mat-item{
+  padding:40px 28px;border-right:1px solid var(--border);
+  transition:background .3s;position:relative;
+}
+.mat-item:last-child{border-right:none;}
+.mat-item:hover{background:var(--panel);}
+.mat-icon{font-size:30px;margin-bottom:18px;display:block;}
+.mat-name{
+  font-family:'Barlow Condensed',sans-serif;font-size:20px;
+  font-weight:700;text-transform:uppercase;margin-bottom:8px;
+}
+.mat-desc{font-size:10px;color:var(--muted);line-height:1.8;letter-spacing:.5px;}
+
+/* Newsletter */
+.nl-section{
+  background:var(--accent);padding:80px 56px;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.nl-section .section-label{color:rgba(0,0,0,.5);}
+.nl-section .section-title{color:var(--black);}
+.nl-section .section-title em{color:rgba(0,0,0,.35);}
+.nl-form{display:flex;gap:0;}
+.nl-input{
+  flex:1;padding:16px 20px;background:rgba(0,0,0,.12);
+  border:1px solid rgba(0,0,0,.2);border-right:none;
+  color:var(--black);font-family:'Inter',sans-serif;font-size:11px;
+  outline:none;letter-spacing:.5px;
+}
+.nl-input::placeholder{color:rgba(0,0,0,.45);}
+.nl-btn{
+  padding:16px 28px;background:var(--black);color:var(--accent);
+  border:none;font-family:'Barlow Condensed',sans-serif;font-size:12px;
+  letter-spacing:3px;font-weight:700;text-transform:uppercase;cursor:none;
+  transition:background .25s;
+}
+.nl-btn:hover{background:#222;}
+
+/* Footer */
+footer{background:var(--dark);padding:72px 56px 36px;border-top:1px solid var(--border);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px;}
+.footer-logo{display:block;margin-bottom:16px;}
+.footer-desc{font-size:10px;color:var(--muted);line-height:2;letter-spacing:.5px;max-width:260px;}
+.footer-col h5{
+  font-size:8px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:20px;font-weight:600;
+}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:10px;}
+.footer-col ul li a{
+  text-decoration:none;color:var(--muted);font-size:10px;
+  letter-spacing:.5px;transition:color .25s;
+}
+.footer-col ul li a:hover{color:var(--accent);}
+.footer-bottom{
+  border-top:1px solid var(--border);padding-top:28px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:9px;letter-spacing:2px;color:var(--muted);}
+.footer-socials{display:flex;gap:12px;}
+.footer-socials a{
+  width:34px;height:34px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;font-size:11px;
+  transition:all .25s;
+}
+.footer-socials a:hover{border-color:var(--accent);color:var(--accent);}
+
+/* Modal */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);padding:24px;
+}
+.modal-bg.open{display:flex;}
+.modal{
+  background:var(--card);max-width:720px;width:100%;
+  position:relative;overflow:hidden;max-height:90vh;overflow-y:auto;
+}
+.modal-close{
+  position:absolute;top:16px;right:16px;background:none;border:none;
+  color:var(--muted);font-size:20px;cursor:none;z-index:10;
+  transition:color .2s;
+}
+.modal-close:hover{color:var(--accent);}
+.modal-img{height:320px;overflow:hidden;background:#1a1d24;}
+.modal-img img{width:100%;height:100%;object-fit:cover;}
+.modal-body{padding:32px;}
+.modal-sport{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.modal-name{
+  font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;
+  text-transform:uppercase;margin-bottom:12px;
+}
+.modal-desc{font-size:12px;color:var(--muted);line-height:2;letter-spacing:.3px;margin-bottom:24px;}
+.modal-features{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}
+.modal-tag{
+  background:var(--tag-bg);color:var(--tag-color);
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  padding:6px 12px;border-radius:1px;
+}
+.modal-sizes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.size-btn{
+  width:42px;height:42px;border:1px solid var(--border);
+  background:none;color:var(--white);font-size:11px;font-weight:500;
+  cursor:none;transition:all .2s;
+}
+.size-btn:hover,.size-btn.sel{background:var(--accent);color:var(--black);border-color:var(--accent);}
+.modal-enquire{
+  width:100%;padding:16px;background:var(--accent);color:var(--black);border:none;
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;cursor:none;transition:background .25s;
+}
+.modal-enquire:hover{background:var(--white);}
+
+/* Notif */
+.notif{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--accent);color:var(--black);
+  padding:12px 28px;font-size:10px;font-weight:600;letter-spacing:2.5px;
+  text-transform:uppercase;z-index:600;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  border-left:3px solid var(--black);white-space:nowrap;
+}
+.notif.show{transform:translateX(-50%) translateY(0);}
+
+/* Fade in */
+.fi{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.fi.in{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  nav{padding:16px 20px;}
+  .nav-links{display:none;}
+  .section{padding:60px 20px;}
+  .hero{grid-template-columns:1fr;}
+  .hero-right{height:60vw;}
+  .hero-left{padding:48px 20px;}
+  .about-strip{grid-template-columns:1fr;}
+  .materials-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .nl-section{grid-template-columns:1fr;}
+  .search-box{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- Notif -->
+<div class="notif" id="notif"></div>
+
+<!-- Modal -->
+<div class="modal-bg" id="modalBg" onclick="handleModalClick(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-img"><img id="mImg" src="" alt=""/></div>
+    <div class="modal-body">
+      <div class="modal-sport" id="mSport"></div>
+      <div class="modal-name" id="mName"></div>
+      <div class="modal-desc" id="mDesc"></div>
+      <div class="modal-features" id="mFeatures"></div>
+      <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Select Size</div>
+      <div class="modal-sizes" id="mSizes"></div>
+      <button class="modal-enquire" onclick="enquire()">Enquire About This Item →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Topbar -->
+<div class="topbar">⚡ New Drop — AAFI Sports Collection Now Live ⚡ Free Shipping on All Orders</div>
+
+<!-- Nav -->
+<nav>
+  <a href="#" class="logo">AAFI SPORTS</a>
+  <ul class="nav-links">
+    <li><a href="#catalogue">Catalogue</a></li>
+    <li><a href="#sports">Sports</a></li>
+    <li><a href="#casual">Casual & Street</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-box">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search catalogue..." oninput="searchProducts(this.value)"/>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <div class="hero-eyebrow">AAFI Sports Collection</div>
+    <h1 class="hero-title">
+      <span class="outline">Premium</span><br>
+      SPORTS<br>
+      <span class="accent">WEAR</span>
+    </h1>
+    <p class="hero-desc">Performance sportswear, streetwear, and gym essentials — engineered for every court, field, track, and street.</p>
+    <div class="hero-stats">
+      <div><div class="stat-num">200+</div><div class="stat-label">Products</div></div>
+      <div><div class="stat-num">12</div><div class="stat-label">Sports</div></div>
+      <div><div class="stat-num">5★</div><div class="stat-label">Rating</div></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="#catalogue" class="btn">View Catalogue →</a>
+      <a href="#sports" class="btn btn-ghost">Browse by Sport</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=80" alt="Sportswear"/>
+    <div class="hero-tag-float">New Drop</div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>Sportswear</span><span class="dot">◆</span>
+    <span>Streetwear</span><span class="dot">◆</span>
+    <span>Gym Wear</span><span class="dot">◆</span>
+    <span>Football</span><span class="dot">◆</span>
+    <span>Basketball</span><span class="dot">◆</span>
+    <span>Baseball</span><span class="dot">◆</span>
+    <span>Ice Hockey</span><span class="dot">◆</span>
+    <span>American Football</span><span class="dot">◆</span>
+    <span>Tracksuits</span><span class="dot">◆</span>
+    <span>Performance Tights</span><span class="dot">◆</span>
+    <span>Sportswear</span><span class="dot">◆</span>
+    <span>Streetwear</span><span class="dot">◆</span>
+    <span>Gym Wear</span><span class="dot">◆</span>
+    <span>Football</span><span class="dot">◆</span>
+    <span>Basketball</span><span class="dot">◆</span>
+    <span>Baseball</span><span class="dot">◆</span>
+    <span>Ice Hockey</span><span class="dot">◆</span>
+    <span>American Football</span><span class="dot">◆</span>
+    <span>Tracksuits</span><span class="dot">◆</span>
+    <span>Performance Tights</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- Catalogue -->
+<section class="section" id="catalogue">
+  <div class="section-head fi">
+    <div>
+      <div class="section-label">Full Range</div>
+      <h2 class="section-title">The <em>Catalogue</em></h2>
+    </div>
+    <span id="productCount" style="font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;"></span>
+  </div>
+  <div class="filter-row fi" id="filterRow"></div>
+  <div class="catalogue-grid" id="catalogueGrid"></div>
+</section>
+
+<!-- Sports Spotlight -->
+<section class="section sports-section" id="sports">
+  <div class="section-head fi">
+    <div>
+      <div class="section-label">By Discipline</div>
+      <h2 class="section-title">Shop by <em>Sport</em></h2>
+    </div>
+  </div>
+  <div class="sport-grid" id="sportGrid"></div>
+</section>
+
+<!-- About strip -->
+<div class="about-strip fi" id="about">
+  <div class="about-img">
+    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80" alt="About us"/>
+  </div>
+  <div class="about-content">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">Made for<br><em>Movers</em></h2>
+    <p>AAFI Sports was built for athletes, weekend warriors, and street-style explorers alike. Every piece in our catalogue is selected for performance, durability, and look — because you shouldn't have to choose between function and style.</p>
+    <a href="#catalogue" class="btn">Explore Collection →</a>
+  </div>
+</div>
+
+<!-- Materials -->
+<section class="section" style="background:var(--dark);">
+  <div class="section-head fi">
+    <div>
+      <div class="section-label">Tech & Fabric</div>
+      <h2 class="section-title">Built to <em>Perform</em></h2>
+    </div>
+  </div>
+  <div class="materials-grid fi">
+    <div class="mat-item">
+      <span class="mat-icon">💧</span>
+      <div class="mat-name">Moisture Wicking</div>
+      <div class="mat-desc">Advanced fabrics that pull sweat away from skin, keeping you dry and comfortable through intense sessions.</div>
+    </div>
+    <div class="mat-item">
+      <span class="mat-icon">🌬️</span>
+      <div class="mat-name">Breathable Mesh</div>
+      <div class="mat-desc">Strategic mesh panels and ventilation zones for maximum airflow during high-intensity movement.</div>
+    </div>
+    <div class="mat-item">
+      <span class="mat-icon">🔄</span>
+      <div class="mat-name">4-Way Stretch</div>
+      <div class="mat-desc">Full range of motion in every direction. No restrictions, no limits — just pure performance.</div>
+    </div>
+    <div class="mat-item">
+      <span class="mat-icon">🛡️</span>
+      <div class="mat-name">Durable Build</div>
+      <div class="mat-desc">Reinforced stitching and abrasion-resistant materials designed to outlast even the toughest training.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<div class="nl-section fi" id="casual">
+  <div>
+    <div class="section-label">Stay in the Loop</div>
+    <h2 class="section-title">New <em>Drops</em><br>Every Week</h2>
+  </div>
+  <div>
+    <p style="font-size:11px;color:rgba(0,0,0,.6);letter-spacing:.5px;line-height:2;margin-bottom:20px;">Get first access to new arrivals, limited editions, and exclusive offers. No spam — just the good stuff.</p>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="Your email address" id="nlEmail"/>
+      <button class="nl-btn" onclick="subscribe()">Join →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="footer-logo logo" style="font-size:26px;">AAFI SPORTS</a>
+      <p class="footer-desc">Performance sportswear, streetwear, and gym essentials. Built for every discipline.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Catalogue</h5>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Sportswear</a></li>
+        <li><a href="#">Streetwear</a></li>
+        <li><a href="#">Gym Wear</a></li>
+        <li><a href="#">Uniforms</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Sports</h5>
+      <ul>
+        <li><a href="#">Football / Soccer</a></li>
+        <li><a href="#">Basketball</a></li>
+        <li><a href="#">Baseball</a></li>
+        <li><a href="#">American Football</a></li>
+        <li><a href="#">Ice Hockey</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Bulk Orders</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 AAFI Sports Sportswear. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#">IG</a><a href="#">TK</a><a href="#">FB</a><a href="#">YT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function anim(){
+  cur.style.transform=`translate(${mx-4}px,${my-4}px)`;
+  rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
+  ring.style.transform=`translate(${rx-16}px,${ry-16}px)`;
+  requestAnimationFrame(anim);
+})();
+document.querySelectorAll('a,button,.p-card,.sport-tile').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('big'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('big'));
+});
+
+// Data
+const products = [
+  // Gym Wear
+  {id:1,name:'Pro Compression Tights',sport:'Gym Wear',cat:'gym',sub:'Full-length performance tights',tags:['Compression','Moisture Wick','4-Way Stretch'],badge:'New',desc:'High-performance compression tights designed for maximum muscle support and flexibility. Features moisture-wicking fabric and flat-lock seams for zero chafing.',features:['Moisture-wicking fabric','Flatlock seams','4-way stretch','High waistband','Reflective logo'],sizes:['XS','S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=80'},
+  {id:2,name:'Gym Shorts',sport:'Gym Wear',cat:'gym',sub:'7" training shorts',tags:['Lightweight','Quick-Dry'],badge:'',desc:'Lightweight training shorts with an inner mesh liner, deep pockets, and quick-dry technology. Perfect for lifting, HIIT, and cross-training.',features:['Inner mesh liner','Deep side pockets','Quick-dry','Drawstring waist'],sizes:['S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1571019613576-2b22c76fd955?w=600&q=80'},
+  {id:3,name:'Performance Tracksuit',sport:'Gym Wear',cat:'gym',sub:'Full zip jacket + joggers',tags:['Tracksuit','Windproof','Full Set'],badge:'New',desc:'A complete tracksuit set featuring a full-zip jacket with thumbhole cuffs and matching tapered joggers. Ideal for warm-up, training, and casual wear.',features:['Full-zip jacket','Tapered joggers','Thumbhole cuffs','Side zip pockets','Moisture-wicking'],sizes:['S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1607962837359-5e7e89f86776?w=600&q=80'},
+  {id:4,name:'Gym Training Tee',sport:'Gym Wear',cat:'gym',sub:'Performance short-sleeve T-shirt',tags:['Breathable','Anti-Odour'],badge:'',desc:'Ultra-lightweight training tee with strategic ventilation zones and anti-odour treatment. Designed for unrestricted movement in every direction.',features:['Anti-odour','Raglan sleeves','Mesh ventilation','Drop-tail hem'],sizes:['XS','S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80'},
+  // Streetwear / Casual
+  {id:5,name:'Street Oversized Tee',sport:'Streetwear',cat:'street',sub:'Drop-shoulder graphic tee',tags:['Oversized','Cotton','Unisex'],badge:'New',desc:'A premium oversized drop-shoulder tee crafted from 100% heavyweight cotton. Street-ready with a relaxed fit and bold graphic print.',features:['Heavyweight cotton','Drop-shoulder','Unisex fit','Ribbed collar'],sizes:['XS','S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=600&q=80'},
+  {id:6,name:'Cargo Jogger Trousers',sport:'Streetwear',cat:'street',sub:'Tapered cargo joggers',tags:['Cargo Pockets','Tapered','Street'],badge:'',desc:'Multi-pocket cargo joggers with a tapered silhouette and elastic cuffed ankles. The ultimate blend of utility and street style.',features:['6-pocket design','Elastic cuffs','Drawstring waist','Tapered leg'],sizes:['S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=600&q=80'},
+  {id:7,name:'Snapback Baseball Cap',sport:'Streetwear',cat:'street',sub:'Structured 6-panel cap',tags:['Cap','Adjustable','Unisex'],badge:'',desc:'A classic structured 6-panel snapback in durable twill fabric. Features an adjustable snap closure and embroidered logo.',features:['6-panel structure','Snapback closure','Flat brim','Embroidered branding'],sizes:['One Size'],img:'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&q=80'},
+  {id:8,name:'Street Bomber Jacket',sport:'Streetwear',cat:'street',sub:'Satin finish bomber',tags:['Jacket','Satin','Casual'],badge:'Limited',desc:'A premium satin bomber jacket with ribbed collar, cuffs, and hem. Features embroidered detailing and a quilted lining for warmth.',features:['Satin shell','Quilted lining','Ribbed trim','Chest & side pockets'],sizes:['S','M','L','XL'],img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80'},
+  // Football / Soccer
+  {id:9,name:'Football Match Jersey',sport:'Football',cat:'football',sub:'Lightweight match shirt',tags:['Jersey','Vented','Match'],badge:'New',desc:'Professional-grade football jersey with a slim athletic fit. Features perforated zones for maximum breathability and heat release during match play.',features:['Perforated ventilation','Slim athletic fit','Anti-pilling','Moisture management'],sizes:['XS','S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1553778263-73a83bab9b0c?w=600&q=80'},
+  {id:10,name:'Football Training Shorts',sport:'Football',cat:'football',sub:'Lightweight training shorts',tags:['Shorts','Quick-Dry','Vented'],badge:'',desc:'Lightweight football shorts with side slits for maximum freedom of movement. Elastic waistband with internal drawstring for a secure fit.',features:['Side vents','Drawstring waist','Quick-dry fabric','Anti-chafe seams'],sizes:['S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=600&q=80'},
+  {id:11,name:'Football Training Tracksuit',sport:'Football',cat:'football',sub:'Warm-up suit',tags:['Tracksuit','Warm-up','Full Set'],badge:'',desc:'Full warm-up tracksuit for pre-match preparation. Features a zip-through top with athletic cut and straight-leg bottoms.',features:['Zip-through top','Straight-leg bottoms','Side pockets','Elastic ankle cuffs'],sizes:['S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=600&q=80'},
+  // Basketball
+  {id:12,name:'Basketball Jersey',sport:'Basketball',cat:'basketball',sub:'Reversible mesh jersey',tags:['Jersey','Reversible','Mesh'],badge:'New',desc:'Reversible basketball jersey with two colour options in one. Double-layered mesh fabric for excellent breathability and a pro court-ready look.',features:['Reversible design','Double mesh','Wide armholes','Moisture management'],sizes:['S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80'},
+  {id:13,name:'Basketball Shorts',sport:'Basketball',cat:'basketball',sub:'Long-cut mesh shorts',tags:['Shorts','Mesh','Long Cut'],badge:'',desc:'Classic below-the-knee basketball shorts with deep pockets and a reinforced waistband. Built for full-court performance.',features:['Below-knee length','Mesh fabric','Deep side pockets','Drawstring waist'],sizes:['S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?w=600&q=80'},
+  // American Football
+  {id:14,name:'American Football Jersey',sport:'American Football',cat:'amfootball',sub:'Game-day mesh jersey',tags:['Jersey','Padded Ready','Mesh'],badge:'',desc:'Heavy-duty American football jersey designed for on-field play. Reinforced neck and shoulder areas, compatible with shoulder pad system.',features:['Reinforced collar','Shoulder pad compatible','Mesh body','Tackle-twill numbers'],sizes:['S','M','L','XL','XXL','3XL'],img:'https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=600&q=80'},
+  {id:15,name:'Football Padded Pants',sport:'American Football',cat:'amfootball',sub:'Integrated pad trousers',tags:['Pants','Padded','Protective'],badge:'New',desc:'American football pants with integrated hip, thigh, and knee padding. Compression inner layer keeps pads firmly in place throughout the game.',features:['Integrated padding','Compression liner','Hip/thigh/knee pads','Reinforced knees'],sizes:['S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=600&q=80'},
+  // Baseball
+  {id:16,name:'Baseball Pinstripe Jersey',sport:'Baseball',cat:'baseball',sub:'Classic button-up jersey',tags:['Jersey','Pinstripe','Button-up'],badge:'New',desc:'Traditional pinstripe baseball jersey with a full button-up front, two chest pockets, and classic fit. Available in multiple team colours.',features:['Full button-up','Pinstripe fabric','Classic fit','Woven label','Mesh side panels'],sizes:['S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?w=600&q=80'},
+  {id:17,name:'Baseball Cap',sport:'Baseball',cat:'baseball',sub:'Classic low-profile fitted cap',tags:['Cap','Fitted','UV Protection'],badge:'',desc:'Low-profile fitted baseball cap with UV-protective fabric and a ventilated crown. The classic silhouette trusted by players and fans.',features:['UV protection','Ventilated crown','Structured front','Sweatband'],sizes:['S/M','L/XL'],img:'https://images.unsplash.com/photo-1534215754734-18e55d13e346?w=600&q=80'},
+  {id:18,name:'Baseball Uniform Pants',sport:'Baseball',cat:'baseball',sub:'Belted baseball trousers',tags:['Pants','Belted','Pro Cut'],badge:'',desc:'Pro-cut baseball pants with belt loops, reinforced knees, and a relaxed seat for full agility. Available in open-bottom and knicker styles.',features:['Belt loops','Reinforced knees','Pro cut','Open-bottom or knicker','Double-knit fabric'],sizes:['S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1471295253337-3ceaaedca402?w=600&q=80'},
+  // Ice Hockey
+  {id:19,name:'Ice Hockey Jersey',sport:'Ice Hockey',cat:'icehockey',sub:'Pro-cut game jersey',tags:['Jersey','Pro-Cut','Sublimated'],badge:'Limited',desc:'Full sublimated ice hockey game jersey with a pro-cut fit, reinforced elbows, and a fight strap. Bold graphics and durable fabric built for the rink.',features:['Full sublimation','Fight strap','Reinforced elbows','Pro-cut','Mesh lining'],sizes:['S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1515703407324-5f753afd8be8?w=600&q=80'},
+  {id:20,name:'Hockey Practice Pants',sport:'Ice Hockey',cat:'icehockey',sub:'Padded shell pants',tags:['Pants','Padded','Shell'],badge:'',desc:'Lightweight hockey practice pants with an outer shell over compression tights. Includes hip, tailbone, and thigh padding.',features:['Outer shell','Hip/tailbone pads','Thigh guards','Compression inner'],sizes:['S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=80'},
+  // Casual
+  {id:21,name:'Classic Polo Shirt',sport:'Casual',cat:'casual',sub:'Piqué cotton polo',tags:['Polo','Cotton','Smart Casual'],badge:'',desc:'A timeless piqué cotton polo with a three-button placket and ribbed collar and cuffs. Versatile enough for sport and off-pitch wear.',features:['Piqué cotton','3-button placket','Ribbed collar & cuffs','Embroidered logo'],sizes:['XS','S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=600&q=80'},
+  {id:22,name:'Relaxed Chino Trousers',sport:'Casual',cat:'casual',sub:'Slim-fit stretch chinos',tags:['Trousers','Stretch','Smart'],badge:'',desc:'Slim-fit stretch chinos made from a comfortable cotton-elastane blend. Smart enough for casual occasions, comfortable enough for all-day wear.',features:['Cotton-elastane blend','Slim fit','Belt loops','Side & back pockets'],sizes:['28','30','32','34','36','38'],img:'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80'},
+  {id:23,name:'Performance Hoodie',sport:'Casual',cat:'casual',sub:'Midweight pullover hoodie',tags:['Hoodie','Fleece','Casual'],badge:'New',desc:'A midweight fleece-lined pullover hoodie with a kangaroo pocket and ribbed hem. Comfortable for post-workout recovery or everyday casual wear.',features:['Fleece-lined interior','Kangaroo pocket','Ribbed hem & cuffs','Drawstring hood'],sizes:['XS','S','M','L','XL','XXL'],img:'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=600&q=80'},
+  {id:24,name:'Cycling Bib Shorts',sport:'Gym Wear',cat:'gym',sub:'Padded bib cycling shorts',tags:['Cycling','Padded','Bib'],badge:'',desc:'Pro-grade cycling bib shorts with a multi-density chamois pad, wide shoulder straps, and aerodynamic fit. Built for long-distance rides.',features:['Multi-density chamois','Wide bib straps','Gripper leg bands','Aerodynamic cut'],sizes:['XS','S','M','L','XL'],img:'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&q=80'},
+];
+
+const sports = [
+  {name:'Football',icon:'⚽',cat:'football',img:'https://images.unsplash.com/photo-1553778263-73a83bab9b0c?w=600&q=80'},
+  {name:'Basketball',icon:'🏀',cat:'basketball',img:'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80'},
+  {name:'Baseball',icon:'⚾',cat:'baseball',img:'https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?w=600&q=80'},
+  {name:'American Football',icon:'🏈',cat:'amfootball',img:'https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=600&q=80'},
+  {name:'Ice Hockey',icon:'🏒',cat:'icehockey',img:'https://images.unsplash.com/photo-1515703407324-5f753afd8be8?w=600&q=80'},
+  {name:'Basketball',icon:'🏋️',cat:'gym',img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80'},
+  {name:'Streetwear',icon:'🧢',cat:'street',img:'https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=600&q=80'},
+  {name:'Casual',icon:'👕',cat:'casual',img:'https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=600&q=80'},
+];
+// Fix sport names
+const sportNames = {football:'Football',basketball:'Basketball',baseball:'Baseball',amfootball:'Amer. Football',icehockey:'Ice Hockey',gym:'Gym Wear',street:'Streetwear',casual:'Casual'};
+const sportTiles = [
+  {name:'Football',icon:'⚽',cat:'football',count:'3 items',img:'https://images.unsplash.com/photo-1553778263-73a83bab9b0c?w=600&q=80'},
+  {name:'Basketball',icon:'🏀',cat:'basketball',count:'2 items',img:'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80'},
+  {name:'Baseball',icon:'⚾',cat:'baseball',count:'3 items',img:'https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?w=600&q=80'},
+  {name:'American Football',icon:'🏈',cat:'amfootball',count:'2 items',img:'https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=600&q=80'},
+  {name:'Ice Hockey',icon:'🏒',cat:'icehockey',count:'2 items',img:'https://images.unsplash.com/photo-1515703407324-5f753afd8be8?w=600&q=80'},
+  {name:'Gym Wear',icon:'🏋️',cat:'gym',count:'4 items',img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80'},
+  {name:'Streetwear',icon:'🧢',cat:'street',count:'4 items',img:'https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=600&q=80'},
+  {name:'Casual Wear',icon:'👕',cat:'casual',count:'3 items',img:'https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=600&q=80'},
+];
+
+let currentFilter = 'all';
+let currentSearch = '';
+
+// Filters
+const filters = [
+  {label:'All',val:'all'},
+  {label:'Gym Wear',val:'gym'},
+  {label:'Streetwear',val:'street'},
+  {label:'Casual',val:'casual'},
+  {label:'Football',val:'football'},
+  {label:'Basketball',val:'basketball'},
+  {label:'Baseball',val:'baseball'},
+  {label:'Amer. Football',val:'amfootball'},
+  {label:'Ice Hockey',val:'icehockey'},
+];
+
+function buildFilters(){
+  const row = document.getElementById('filterRow');
+  row.innerHTML = filters.map(f=>`<button class="f-btn${f.val==='all'?' on':''}" onclick="applyFilter('${f.val}',this)">${f.label}</button>`).join('');
+}
+
+function applyFilter(val, btn){
+  currentFilter=val; currentSearch='';
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderProducts();
+}
+
+function searchProducts(q){
+  currentSearch=q.toLowerCase();
+  renderProducts();
+}
+
+function getFiltered(){
+  let list = products;
+  if(currentFilter!=='all') list=list.filter(p=>p.cat===currentFilter);
+  if(currentSearch) list=list.filter(p=>p.name.toLowerCase().includes(currentSearch)||p.sport.toLowerCase().includes(currentSearch)||p.sub.toLowerCase().includes(currentSearch));
+  return list;
+}
+
+function renderProducts(){
+  const grid=document.getElementById('catalogueGrid');
+  const list=getFiltered();
+  document.getElementById('productCount').textContent=list.length+' items';
+  if(!list.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:80px;color:var(--muted);font-size:14px;letter-spacing:2px;text-transform:uppercase;">No items found</div>';return;}
+  grid.innerHTML=list.map(p=>`
+    <div class="p-card" onclick="openModal(${p.id})">
+      <div class="p-img">
+        <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="p-img-fallback" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;">${p.sport.substring(0,3).toUpperCase()}</div>
+        ${p.badge?`<div class="p-badge ${p.badge==='Limited'?'sport':''}">${p.badge}</div>`:''}
+        <div class="p-overlay"><button class="p-overlay-btn">View Details</button></div>
+      </div>
+      <div class="p-info">
+        <div class="p-sport">${p.sport}</div>
+        <div class="p-name">${p.name}</div>
+        <div class="p-sub">${p.sub}</div>
+        <div class="p-tags">${p.tags.map(t=>`<span class="p-tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function buildSports(){
+  const grid=document.getElementById('sportGrid');
+  grid.innerHTML=sportTiles.map(s=>`
+    <div class="sport-tile" onclick="filterBySport('${s.cat}')">
+      <img src="${s.img}" alt="${s.name}" onerror="this.style.display='none'"/>
+      <div class="sport-tile-content">
+        <span class="sport-tile-icon">${s.icon}</span>
+        <div class="sport-tile-name">${s.name}</div>
+        <div class="sport-tile-count">${products.filter(p=>p.cat===s.cat).length} items</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterBySport(cat){
+  currentFilter=cat;currentSearch='';
+  document.querySelectorAll('.f-btn').forEach(b=>{
+    b.classList.toggle('on',b.textContent.trim()===filters.find(f=>f.val===cat)?.label);
+  });
+  renderProducts();
+  document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});
+}
+
+// Modal
+function openModal(id){
+  const p=products.find(x=>x.id===id);
+  document.getElementById('mImg').src=p.img;
+  document.getElementById('mSport').textContent=p.sport;
+  document.getElementById('mName').textContent=p.name;
+  document.getElementById('mDesc').textContent=p.desc;
+  document.getElementById('mFeatures').innerHTML=p.features.map(f=>`<span class="modal-tag">${f}</span>`).join('');
+  document.getElementById('mSizes').innerHTML=p.sizes.map(s=>`<button class="size-btn" onclick="selSize(this)">${s}</button>`).join('');
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalBg').classList.remove('open');
+  document.body.style.overflow='';
+}
+function handleModalClick(e){if(e.target===document.getElementById('modalBg'))closeModal();}
+function selSize(btn){document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+function enquire(){notify('Enquiry sent — we\'ll be in touch shortly!');closeModal();}
+
+function subscribe(){
+  const v=document.getElementById('nlEmail').value;
+  if(!v||!v.includes('@')){notify('Please enter a valid email');return;}
+  notify('You\'re on the list — welcome!');
+  document.getElementById('nlEmail').value='';
+}
+
+function notify(msg){
+  const n=document.getElementById('notif');
+  n.textContent=msg;n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),3200);
+}
+
+// Intersection observer
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.08});
+document.querySelectorAll('.fi').forEach(el=>io.observe(el));
+
+// Init
+buildFilters();
+renderProducts();
+buildSports();
+</script>
+</body>
+</html>
